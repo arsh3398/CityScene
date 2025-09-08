@@ -45,7 +45,7 @@ export class MemStorage implements IStorage {
             [-74.013911, 40.712856]
           ]]
         }),
-        address: "285 Fulton St, New York, NY 10007"
+        address: "285 Fulton St, New York, NY 10007" as string
       },
       {
         name: "Empire State Building",
@@ -66,7 +66,7 @@ export class MemStorage implements IStorage {
             [-73.985728, 40.748617]
           ]]
         }),
-        address: "20 W 34th St, New York, NY 10001"
+        address: "20 W 34th St, New York, NY 10001" as string
       },
       {
         name: "432 Park Avenue",
@@ -87,7 +87,7 @@ export class MemStorage implements IStorage {
             [-73.972279, 40.761425]
           ]]
         }),
-        address: "432 Park Ave, New York, NY 10022"
+        address: "432 Park Ave, New York, NY 10022" as string
       },
       {
         name: "30 Hudson Yards",
@@ -108,7 +108,7 @@ export class MemStorage implements IStorage {
             [-74.002244, 40.753689]
           ]]
         }),
-        address: "500 W 33rd St, New York, NY 10001"
+        address: "500 W 33rd St, New York, NY 10001" as string
       },
       {
         name: "3 World Trade Center",
@@ -129,7 +129,7 @@ export class MemStorage implements IStorage {
             [-74.012522, 40.711189]
           ]]
         }),
-        address: "175 Greenwich St, New York, NY 10007"
+        address: "175 Greenwich St, New York, NY 10007" as string
       }
     ];
 
@@ -138,7 +138,10 @@ export class MemStorage implements IStorage {
       this.buildings.set(id, {
         ...building,
         id,
-        createdAt: new Date()
+        createdAt: new Date(),
+        yearBuilt: building.yearBuilt || null,
+        floorArea: building.floorArea || null,
+        address: building.address || null
       });
     });
   }

@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
+import type { Building } from '@shared/schema';
 
 interface StatusBarProps {
   view: __esri.SceneView | __esri.MapView | null;
 }
 
 export function StatusBar({ view }: StatusBarProps) {
-  const { data: buildings } = useQuery({
+  const { data: buildings } = useQuery<Building[]>({
     queryKey: ['/api/buildings'],
   });
 

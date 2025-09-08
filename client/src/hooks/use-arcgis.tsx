@@ -17,7 +17,7 @@ export function useArcGIS({ containerRef, is3D, showBuildings, heightMultiplier 
   const [error, setError] = useState<string | null>(null);
   const buildingLayerRef = useRef<__esri.GraphicsLayer | null>(null);
 
-  const { data: buildings } = useQuery({
+  const { data: buildings } = useQuery<Building[]>({
     queryKey: ['/api/buildings'],
   });
 
@@ -135,7 +135,7 @@ export function useArcGIS({ containerRef, is3D, showBuildings, heightMultiplier 
     const { GraphicsLayer, Graphic, Polygon } = modules;
 
     // Remove existing building layer
-    if (buildingLayerRef.current) {
+    if (buildingLayerRef.current && view.map) {
       view.map.remove(buildingLayerRef.current);
     }
 
@@ -182,8 +182,10 @@ export function useArcGIS({ containerRef, is3D, showBuildings, heightMultiplier 
     });
 
     buildingLayer.addMany(buildingGraphics);
-    view.map.add(buildingLayer);
-    buildingLayerRef.current = buildingLayer;
+    if (view.map) {
+      view.map.add(buildingLayer);
+      buildingLayerRef.current = buildingLayer;
+    }
 
   }, [modules, view, buildings, showBuildings, is3D, heightMultiplier]);
 
